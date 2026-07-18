@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Packet Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="landing-page">
+    <div class="container py-5">
+        <div class="landing-shell">
+            <div class="landing-copy">
+                <span class="eyebrow">Cybersecurity Workflow</span>
+                <h1>Network Packet Analyzer</h1>
+                <p class="lead">Analyze Wireshark CSV files, inspect packet flows, and surface suspicious traffic in a modern SOC-style workspace.</p>
+                <div class="hero-points">
+                    <span>✓ CSV Upload</span>
+                    <span>✓ Security Findings</span>
+                    <span>✓ Live Dashboard</span>
+                </div>
+            </div>
+
+            <div class="upload-panel">
+                <div class="upload-dropzone" id="dropzone">
+                    <div class="upload-icon">📡</div>
+                    <h2>Upload Wireshark CSV</h2>
+                    <p>Drag and drop a CSV file or click to browse</p>
+                    <div class="dropzone-actions">
+                        <label for="file" class="btn btn-primary">Browse Files</label>
+                    </div>
+                    <div class="upload-meta">Supported: CSV • Max size: 20 MB</div>
+                </div>
+
+                <form id="uploadForm" action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" class="upload-form">
+                    <input id="file" type="file" name="file" accept=".csv" required>
+                    <div class="selected-file-card" id="selectedFileCard">
+                        <div class="selected-file-header">
+                            <span class="selected-file-icon">📄</span>
+                            <div>
+                                <div class="selected-file-label">Selected File</div>
+                                <div class="selected-file-name" id="selectedFileName">No file selected</div>
+                            </div>
+                        </div>
+                        <div class="selected-file-meta" id="selectedFileMeta">Choose a CSV export to begin.</div>
+                        <div class="badge-success">Ready for Analysis</div>
+                    </div>
+
+                    <div class="progress-wrap d-none" id="progressWrap">
+                        <div class="progress-label-row">
+                            <span>Analyzing Packets...</span>
+                            <span id="progressValue">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary upload-submit-btn" id="uploadButton">Upload & Analyze</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="landing-footer">
+        Made with Flask + Pandas • Cybersecurity Project • Version 1.0
+    </footer>
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
